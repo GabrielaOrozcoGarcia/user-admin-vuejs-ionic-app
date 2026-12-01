@@ -2,7 +2,7 @@
 import { ref, onUnmounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { IonApp, IonRouterOutlet } from '@ionic/vue';
-import { House, Users, CircleUserRound } from 'lucide-vue-next';
+import { House, ClipboardList, ChartColumn, Users, CircleUserRound } from 'lucide-vue-next';
 const route = useRoute(); const scope = ref(0);
 function reset() { scope.value++; }
 window.addEventListener('session-changed', reset);
@@ -14,8 +14,10 @@ const publicPage = computed(() => !!route.meta.public);
     <IonRouterOutlet :key="scope" :class="{ 'with-tabs': !publicPage }" />
     <nav v-if="!publicPage" class="tabbar" aria-label="Navegación principal">
       <RouterLink to="/" :aria-current="route.path === '/' ? 'page' : undefined"><House :size="22"/><span>Inicio</span></RouterLink>
+      <RouterLink to="/calificaciones" :aria-current="route.path.startsWith('/calificaciones') ? 'page' : undefined"><ClipboardList :size="22"/><span>Notas</span></RouterLink>
+      <RouterLink to="/reportes" :aria-current="route.path === '/reportes' ? 'page' : undefined"><ChartColumn :size="22"/><span>Reportes</span></RouterLink>
       <RouterLink to="/usuarios" :aria-current="route.path.startsWith('/usuarios') ? 'page' : undefined"><Users :size="22"/><span>Usuarios</span></RouterLink>
-      <RouterLink to="/cuenta" :aria-current="route.path === '/cuenta' ? 'page' : undefined"><CircleUserRound :size="22"/><span>Mi cuenta</span></RouterLink>
+      <RouterLink to="/cuenta" :aria-current="route.path === '/cuenta' ? 'page' : undefined"><CircleUserRound :size="22"/><span>Cuenta</span></RouterLink>
     </nav>
   </IonApp>
 </template>

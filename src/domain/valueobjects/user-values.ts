@@ -28,3 +28,22 @@ export class UserPassword {
     if (this.value.length < 8) throw new DomainError('La contraseña debe tener al menos 8 caracteres.');
   }
 }
+export class UserUsername {
+  readonly value: string;
+  constructor(value: string) {
+    this.value = value.trim();
+    // Mismas reglas que el API (máximo 50) y sin espacios, porque se usa para iniciar sesión.
+    if (this.value.length < 3 || this.value.length > 50 || /\s/.test(this.value)) throw new DomainError('El usuario debe tener entre 3 y 50 caracteres y no puede tener espacios.');
+  }
+}
+/** Login acepta el correo o el nombre de usuario, igual que el API. */
+export class LoginIdentifier {
+  readonly value: string;
+  readonly isEmail: boolean;
+  constructor(value: string) {
+    const raw = value.trim();
+    if (!raw) throw new DomainError('Ingresa tu usuario o correo electrónico.');
+    this.isEmail = raw.includes('@');
+    this.value = this.isEmail ? new UserEmail(raw).value : raw;
+  }
+}
