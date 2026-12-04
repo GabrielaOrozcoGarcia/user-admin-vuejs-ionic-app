@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
     SystemBars: { insetsHandling: 'native', initialViewportFitValueHint: 'cover', style: 'LIGHT' },
     CapacitorHttp: { enabled: true },
     Keyboard: { resize: KeyboardResize.Body, resizeOnFullScreen: true },
-    SplashScreen: { launchAutoHide: true, launchShowDuration: 2000, backgroundColor: '#173e35', showSpinner: false },
+    SplashScreen: { launchAutoHide: true, launchShowDuration: 2000, backgroundColor: '#303f9f', showSpinner: false },
   },
 };
 export default config;
